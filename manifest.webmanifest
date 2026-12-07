@@ -1,1 +1,65 @@
-{"name": "ديوان قطاع الشباب والرياضة - المرجع القانوني", "short_name": "قانون 10-07", "lang": "ar", "dir": "rtl", "start_url": "./qanoun-shabab-riyada.html", "display": "standalone", "background_color": "#F7F4EC", "theme_color": "#1a4731", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{
+ "id": "./",
+ "name": "ديوان قطاع الشباب والرياضة - المرجع القانوني",
+ "short_name": "قانون 10-07",
+ "description": "المرجع الشامل للقانون الأساسي الخاص بموظفي الشباب والرياضة (المرسوم التنفيذي 10-07)",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./?source=pwa",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#F7F4EC",
+ "theme_color": "#1a4731",
+ "categories": [
+  "government",
+  "reference",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "حاسبة الترقية",
+   "url": "./?v=tools&source=shortcut",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "دليل الرتب",
+   "url": "./?v=ranks&source=shortcut",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
