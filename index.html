@@ -110,17 +110,17 @@ header #menu{background:var(--brand-green);color:#fff;border-color:var(--brand-g
 @media(max-width:800px){.hact{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}header h1{max-width:none;flex:1 1 auto}header input{flex:1 1 100%;order:3}.hact{order:4}}
 @media print{.hact{display:none}table{page-break-inside:auto}tr{page-break-inside:avoid}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none;border:1px solid #bbb}}
 </style></head><body>
-<div id="splash" role="dialog" aria-label="صفحة الافتتاح" onclick="hideSplash()">
+<div id="splash" role="dialog" aria-modal="true" aria-label="صفحة الافتتاح">
  <div class="sp-in">
   <img class="sp-logo" src="data/brand/diwan.webp" alt="شعار ديوان قطاع الشباب والرياضة" width="300" height="300">
   <h1>المرسوم التنفيذي رقم 10-07</h1>
   <p>المرجع الشامل للقانون الأساسي الخاص بالموظفين المنتمين للأسلاك الخاصة بالإدارة المكلفة بالشباب والرياضة</p>
-  <div class="sp-bar"><i></i></div>
+  <div class="sp-line"></div>
   <button class="btn sp-go" onclick="event.stopPropagation();hideSplash()">دخول إلى البرنامج</button>
   <div class="sp-foot"><img class="sig" src="data/brand/signature.png" alt="توقيع الإعداد: بن دوحة بوعلام"><a class="fbl" href="https://www.facebook.com/groups/www.diwan.js1236" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" aria-label="مجموعة ديوان قطاع الشباب والرياضة على فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.3h2.1l.4-2.6h-2.5V9c0-.8.3-1.3 1.4-1.3h1.2V5.4c-.2 0-1-.1-1.9-.1-2 0-3.3 1.2-3.3 3.4v1.9H8.7v2.6h2.1v6.3h2.6z"/></svg><span>مجموعة ديوان قطاع الشباب والرياضة</span></a></div>
  </div>
 </div>
-<script>try{if(sessionStorage.getItem('sp')==='1'){var _s=document.getElementById('splash');_s&&_s.remove()}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('sp')==='1'){var _s=document.getElementById('splash');if(_s){_s.style.display='none';_s.classList.add('out')}}}catch(e){}</script>
 
 <header>
 <button class="b" id="menu" onclick="$('aside').classList.toggle('on')">☰</button>
@@ -662,10 +662,10 @@ return `<div class="card${db.sel&&db.sel[n]?' sel':''}" id="a${n}"><h3><label cl
 function jump(n){view='';try{history.replaceState(null,'','#/art/'+n)}catch(e){}const i=SEC.findIndex(s=>n>=s.a&&n<=s.z);$('#q').value='';flt='all';shf=stf='';cur=i;draw();const el=document.getElementById('a'+n);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash')}}
 function home(){const nn=Object.values(db.notes).reduce((s,a)=>s+a.length,0),tx=new Set([...Object.keys(db.texts),...Object.keys(window.TX||{})]).size;
 $('#main').innerHTML=`<div class="hero"><img src="${LOGO}" alt="ديوان قطاع الشباب والرياضة"><div><h2>⚖️ المرجع الشامل للقانون الأساسي الخاص</h2><p>المرسوم التنفيذي رقم 10-07 المؤرخ في 7 جانفي 2010 — الأسلاك الخاصة بالإدارة المكلفة بالشباب والرياضة</p></div></div>
-<div class="stats">${[[108,'مادة'],[5,'أبواب'],[4,'شعب'],[nn,'ملاحظة'],[Object.values(db.read||{}).filter(Boolean).length+'/108','مواد مقروءة']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
+
 ${tx<100?'<div class="banner">📥 لم تُدرج نصوص كل المواد بعد: اضغط «استيراد» والصق النص الكامل مرة واحدة.</div>':''}
 <div class="grid">${B.map((b,bi)=>{const f=SEC.findIndex(s=>s.bi==bi),l=SEC.filter(s=>s.bi==bi).pop();return `<div class="card tile" onclick="go(${f})"><div style="font-size:2.2rem">${b[1]}</div><b>${b[0]}</b><br><small>المواد ${SEC[f].a}–${l.z}</small></div>`}).join('')}</div>
-<div class="foot"><img src="${LOGO}" alt="">ديوان قطاع الشباب والرياضة — المرجع الشامل للقانون الأساسي الخاص<br><a href="#" class="xr" onclick="openUpd();return false">الإصدار ${APP_VER} — التحقق من التحديثات</a>${brandFoot()}</div><div class="tools" style="margin-top:14px;justify-content:center"><button class="btn" onclick="rankTable()">📊 جدول الرتب والتصنيف</button><button class="btn a" onclick="openDoc('notes')">📝 تقرير الملاحظات</button><button class="btn o" onclick="openDoc('all')">📖 المرسوم كاملا</button></div>`}
+<div class="statsmini" aria-label="إحصاءات البرنامج">${[[108,'مادة'],[5,'أبواب'],[4,'شعب'],[nn,'ملاحظة'],[Object.values(db.read||{}).filter(Boolean).length+'/108','مقروءة']].map(x=>`<span><b>${x[0]}</b> ${x[1]}</span>`).join('<i>•</i>')}</div><div class="foot"><img src="${LOGO}" alt="">ديوان قطاع الشباب والرياضة — المرجع الشامل للقانون الأساسي الخاص<br><a href="#" class="xr" onclick="openUpd();return false">الإصدار ${APP_VER} — التحقق من التحديثات</a>${brandFoot()}</div><div class="tools" style="margin-top:14px;justify-content:center"><button class="btn" onclick="rankTable()">📊 جدول الرتب والتصنيف</button><button class="btn a" onclick="openDoc('notes')">📝 تقرير الملاحظات</button><button class="btn o" onclick="openDoc('all')">📖 المرسوم كاملا</button></div>`}
 const RK='الشباب|مربي تنشيط الشباب|10|453;الشباب|مربي رئيسي لتنشيط الشباب|11|498;الشباب|مستشار الشباب|13|578;الشباب|مستشار رئيسي للشباب|14|621;الرياضة|مربي الأنشطة البدنية والرياضية|10|453;الرياضة|مربٍ رئيسي للأنشطة البدنية والرياضية|11|498;الرياضة|مستشار الرياضة|13|578;الرياضة|مستشار رئيسي في الرياضة|14|621;التفتيش|مفتش الشباب والرياضة|15|666;المقتصدية|مقتصد|12|537;المقتصدية|مقتصد رئيسي|14|621;المقتصدية|نائب مقتصد|9|418;المقتصدية|نائب مقتصد رئيسي|10|453;المقتصدية|مساعد المصالح الاقتصادية|7|348;مناصب عليا (زيادة استدلالية)|مندوب محلي للشباب / ملحق بلدي للرياضة|06|105;مناصب عليا (زيادة استدلالية)|مفتش منسق|08|195';
 function rankTable(){lastHtml=`<html dir="rtl"><meta charset="utf-8"><style>body{font-family:Tahoma;padding:16px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:7px;text-align:center}th{background:#1a4731;color:#fff}</style><h2 style="text-align:center">جدول تصنيف الرتب (المادتان 103 و104)</h2><table><tr><th>الشعبة</th><th>الرتبة</th><th>الصنف / المستوى</th><th>الرقم الاستدلالي</th></tr>${RK.split(';').map(r=>'<tr><td>'+r.split('|').join('</td><td>')+'</td></tr>').join('')}</table></html>`;$('#fr').srcdoc=lastHtml;$('#prev').classList.add('on')}
 function draw(){const q=$('#q').value.trim();if(q)view='';hist();tree();if(view)return tools();if(cur<0&&!q&&flt=='all'&&!shf&&!stf)return home();let ns=[];
@@ -919,7 +919,7 @@ function dl(name,blob){const a=document.createElement('a');a.href=URL.createObje
 function toWord(){dl('qanoun-10-07.doc',new Blob(['\ufeff'+lastHtml],{type:'application/msword'}))}
 function backup(){dl('qanoun-backup-'+Date.now()+'.json',new Blob([JSON.stringify(db)],{type:'application/json'}))}
 function restore(i){const r=new FileReader();r.onload=()=>{try{db=Object.assign({notes:{},texts:{},fav:{},read:{}},JSON.parse(r.result));save();draw();alert('تم الاسترجاع')}catch(e){alert('ملف غير صالح')}};r.readAsText(i.files[0])}
-document.addEventListener('keydown',e=>{if(e.key=='/'&&document.activeElement.tagName!='TEXTAREA'&&document.activeElement.tagName!='INPUT'){e.preventDefault();$('#q').focus()}});const APP_VER='2026.12.23',CHANGES=[['2026.12.23','صفحة افتتاحية بشعار ديوان قطاع الشباب والرياضة، دليل البرنامج وأقسامه، توقيع الإعداد، وزر مجموعة الديوان على فيسبوك'],['2026.12.22','معاينة وطباعة وحفظ داخل نوافذ الأمر 06-03 والمرسوم 07-304 و91-187 والنصوص المحال إليها: العرض الحالي، أو النص كاملا، أو مادة واحدة'],['2026.12.21','أيقونة معاينة وطباعة وحفظ لكل قسم في الأدوات المرجعية ولكل باب وفصل من المرسوم، مع أزرار القسم الحالي'],['2026.12.20','نص المنشور رقم 04 (30/11/2017) في الترقية على أساس الشهادة وشروطه الستة، وتأكيد مسارات ملحق المراسلة 1356 من صورة أوضح'],['2026.12.19','فهرسة النصوص التطبيقية الصادرة (11 نصا من موقع الجريدة الرسمية) وتحديث سجل النصوص التطبيقية'],['2026.12.18','قسم الترقية على أساس الشهادة: مسارات الرخص الاستثنائية 2022، فاحص الأهلية، الضوابط، والوثائق المرفقة (7 صور)'],['2026.12.17','أزرار طباعة وحفظ في الأدوات، تصحيح اتجاه أسهم التنقل بين المواد والصفحات، وزر إغلاق ثابت أعلى كل نافذة مع Esc والنقر خارجها'],['2026.12.16','حاسبة الترقية في الدرجة بالمدد الدنيا والمتوسطة والقصوى مع جدول بقية الدرجات والطباعة'],['2026.12.15','شبكة 2022 (م.ر 22-138) والزيادة الاستدلالية 22-139، والقرار الوزاري المشترك 22 جانفي 2023 (تتميم التخصصات) مسجّلا في سجل النصوص التطبيقية'],['2026.12.14','إدراج المرسوم الرئاسي 07-304 وتعديلاته (الشبكة الاستدلالية 2007/2023/2024) وتحيين أرقام المادتين 103 و104'],['2026.12.13','إدراج الأمر 06-03 (224 مادة): الإحالات إليه من المرسوم 10-07 تعرض نص المادة المحال إليها مباشرة'],['2026.12.12','جداول تصنيف المرسوم 91-187 (المادة 116) كاملة ومنظمة منقولة من صور الجريدة'],['2026.12.11','نص المرسوم 91-187 كاملا (118 مادة) منقولا من نسخة نصية، مع مسار الباب والفصل لكل مادة'],['2026.12.10','إدراج المرسوم التنفيذي 91-187 (الملغى): تصفح مواده بنص مستخرج آليا مع صور صفحات الجريدة الرسمية'],['2026.12.09','روابط دائمة لكل مادة، نوافذ النصوص المحال إليها (الأمر 06-03 والمراسيم)، سجل النصوص التطبيقية، فهرس الاختصاص'],['2026.12.08','تحديد مجموعة مواد للطباعة والحفظ، إشعارات التحديث وقبوله من داخل البرنامج'],['2026.12.07','تحليلات وإحالات داخلية بين المواد، تتبع القراءة، حفظ Word وPDF باختيار الاسم والمكان'],['2026.12.01','هوية الديوان، التطبيق القابل للتثبيت (PWA)، العمل دون اتصال']];
+document.addEventListener('keydown',e=>{if(e.key=='/'&&document.activeElement.tagName!='TEXTAREA'&&document.activeElement.tagName!='INPUT'){e.preventDefault();$('#q').focus()}});const APP_VER='2026.12.24',CHANGES=[['2026.12.24','صفحة الافتتاح لا تنتقل إلا باختيار المستخدم وإصلاح زر العودة إليها، وإحصاءات الصفحة الرئيسية مصغّرة في أسفلها'],['2026.12.23','صفحة افتتاحية بشعار ديوان قطاع الشباب والرياضة، دليل البرنامج وأقسامه، توقيع الإعداد، وزر مجموعة الديوان على فيسبوك'],['2026.12.22','معاينة وطباعة وحفظ داخل نوافذ الأمر 06-03 والمرسوم 07-304 و91-187 والنصوص المحال إليها: العرض الحالي، أو النص كاملا، أو مادة واحدة'],['2026.12.21','أيقونة معاينة وطباعة وحفظ لكل قسم في الأدوات المرجعية ولكل باب وفصل من المرسوم، مع أزرار القسم الحالي'],['2026.12.20','نص المنشور رقم 04 (30/11/2017) في الترقية على أساس الشهادة وشروطه الستة، وتأكيد مسارات ملحق المراسلة 1356 من صورة أوضح'],['2026.12.19','فهرسة النصوص التطبيقية الصادرة (11 نصا من موقع الجريدة الرسمية) وتحديث سجل النصوص التطبيقية'],['2026.12.18','قسم الترقية على أساس الشهادة: مسارات الرخص الاستثنائية 2022، فاحص الأهلية، الضوابط، والوثائق المرفقة (7 صور)'],['2026.12.17','أزرار طباعة وحفظ في الأدوات، تصحيح اتجاه أسهم التنقل بين المواد والصفحات، وزر إغلاق ثابت أعلى كل نافذة مع Esc والنقر خارجها'],['2026.12.16','حاسبة الترقية في الدرجة بالمدد الدنيا والمتوسطة والقصوى مع جدول بقية الدرجات والطباعة'],['2026.12.15','شبكة 2022 (م.ر 22-138) والزيادة الاستدلالية 22-139، والقرار الوزاري المشترك 22 جانفي 2023 (تتميم التخصصات) مسجّلا في سجل النصوص التطبيقية'],['2026.12.14','إدراج المرسوم الرئاسي 07-304 وتعديلاته (الشبكة الاستدلالية 2007/2023/2024) وتحيين أرقام المادتين 103 و104'],['2026.12.13','إدراج الأمر 06-03 (224 مادة): الإحالات إليه من المرسوم 10-07 تعرض نص المادة المحال إليها مباشرة'],['2026.12.12','جداول تصنيف المرسوم 91-187 (المادة 116) كاملة ومنظمة منقولة من صور الجريدة'],['2026.12.11','نص المرسوم 91-187 كاملا (118 مادة) منقولا من نسخة نصية، مع مسار الباب والفصل لكل مادة'],['2026.12.10','إدراج المرسوم التنفيذي 91-187 (الملغى): تصفح مواده بنص مستخرج آليا مع صور صفحات الجريدة الرسمية'],['2026.12.09','روابط دائمة لكل مادة، نوافذ النصوص المحال إليها (الأمر 06-03 والمراسيم)، سجل النصوص التطبيقية، فهرس الاختصاص'],['2026.12.08','تحديد مجموعة مواد للطباعة والحفظ، إشعارات التحديث وقبوله من داخل البرنامج'],['2026.12.07','تحليلات وإحالات داخلية بين المواد، تتبع القراءة، حفظ Word وPDF باختيار الاسم والمكان'],['2026.12.01','هوية الديوان، التطبيق القابل للتثبيت (PWA)، العمل دون اتصال']];
 let SWR=null,accepted=false,updReady=false,updDis=false;
 function updUI(){const on=updReady;$('#updb')&&$('#updb').classList.toggle('has',on);$('#more')&&$('#more').classList.toggle('has',on);const b=$('#updbar');if(b)b.style.display=on&&!updDis?'flex':'none'}
 function showUpd(r){SWR=r.waiting;updReady=true;updDis=false;updUI();toast('🔄 يتوفر إصدار جديد — اضغط «تحديث الآن»')}
@@ -1062,8 +1062,7 @@ setOn('home');
 .sp-logo{width:min(300px,64vw);height:auto;border-radius:50%;box-shadow:0 18px 50px rgba(120,90,20,.28);animation:spIn .9s cubic-bezier(.2,.85,.25,1) both}
 #splash h1{margin:10px 0 0;font-size:clamp(1.35rem,4.6vw,1.9rem);color:#1d4d37;animation:spUp .8s .25s both}
 #splash p{margin:0;color:#5a5a45;line-height:1.9;font-size:.98rem;max-width:480px;animation:spUp .8s .4s both}
-.sp-bar{width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(29,77,55,.15);overflow:hidden;margin-top:8px}
-.sp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c9993a,#1d6b4a);transform-origin:right;animation:spBar 2.7s linear forwards}
+.sp-line{width:min(220px,60vw);height:3px;border-radius:3px;background:linear-gradient(90deg,#1d6b4a,#c9993a,#1d6b4a);margin-top:8px;opacity:.8}
 .sp-go{margin-top:6px;padding:.55rem 1.6rem;font-size:1rem;background:#1d4d37;color:#fff;border:0;border-radius:999px;cursor:pointer;animation:spUp .8s .6s both}
 .sp-foot{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .sig{display:block;max-width:190px;width:60%;height:auto;mix-blend-mode:multiply;opacity:.92}
@@ -1087,19 +1086,28 @@ body.dark .fbl,body.dark .hact a.fbh{background:#10233f;border-color:#27446f;col
 @keyframes spIn{from{opacity:0;transform:scale(.82) rotate(-6deg)}to{opacity:1;transform:none}}
 @keyframes spUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes spBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.sp-logo,#splash h1,#splash p,.sp-go{animation:none}.sp-bar i{animation-duration:.01s}}
+@media(prefers-reduced-motion:reduce){.sp-logo,#splash h1,#splash p,.sp-go{animation:none}}
 @media print{#splash{display:none!important}.brandfoot .btn,.g-foot .btn{display:none}}
 </style>
 
 <script>
 (function(){
-function fin(){var el=document.getElementById('splash');if(!el)return;try{sessionStorage.setItem('sp','1')}catch(e){}el.classList.add('out');setTimeout(function(){el.style.display='none'},550);document.body.style.overflow=''}
+function fin(){var el=document.getElementById('splash');if(!el)return;try{sessionStorage.setItem('sp','1')}catch(e){}el.classList.add('out');setTimeout(function(){if(el.classList.contains('out'))el.style.display='none'},550);document.body.style.overflow=''}
 window.hideSplash=fin;
-window.showSplash=function(manual){var el=document.getElementById('splash');if(!el)return;el.style.display='flex';el.classList.remove('out');var b=el.querySelector('.sp-bar i');if(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''}document.body.style.overflow='hidden';clearTimeout(window._spT);if(!manual)window._spT=setTimeout(fin,2800)};
+window.showSplash=function(){var el=document.getElementById('splash');if(!el)return;el.style.display='flex';void el.offsetWidth;el.classList.remove('out');document.body.style.overflow='hidden';var g=document.getElementById('guide');if(g)g.classList.remove('on');var b=el.querySelector('.sp-go');if(b)try{b.focus({preventScroll:true})}catch(e){}};
 window.openGuide=function(){var m=document.getElementById('guide');if(m)m.classList.add('on')};
-var el=document.getElementById('splash');
-if(el){document.body.style.overflow='hidden';window._spT=setTimeout(fin,2800);document.addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'){fin();document.removeEventListener('keydown',k)}})}
+var el0=document.getElementById('splash');
+if(el0&&el0.style.display!=='none'){document.body.style.overflow='hidden'}
+document.addEventListener('keydown',function(e){var el=document.getElementById('splash');if(el&&el.style.display!=='none'&&!el.classList.contains('out')&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();e.stopPropagation();fin()}},true);
 var gi=document.querySelectorAll('#guide .fbi');gi.forEach(function(x){x.outerHTML=FBICO});
 })();
+
 </script>
+
+<style id="homecss">
+.statsmini{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;margin:14px auto 4px;padding:5px 12px;max-width:max-content;font-size:.72rem;color:var(--mut);background:var(--card);border:1px solid var(--bd);border-radius:999px}
+.statsmini b{color:var(--pr);font-size:.8rem}.statsmini i{font-style:normal;opacity:.45}
+@media(max-width:800px){.statsmini{font-size:.68rem;padding:4px 10px}}
+@media print{.statsmini{display:none}}
+</style>
 </body></html>
