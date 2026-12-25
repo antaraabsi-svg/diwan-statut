@@ -19,7 +19,8 @@ button,select{font:inherit;cursor:pointer}
 .btn.a{background:var(--ac)}
 .wrap{display:flex;min-height:calc(100vh - 56px)}
 aside{width:310px;background:var(--card);border-inline-end:1px solid var(--bd);padding:10px;overflow:auto;max-height:calc(100vh - 56px);position:sticky;top:56px}
-main{flex:1;padding:14px;max-width:950px;margin:auto}
+main{flex:1;min-width:0;width:100%;box-sizing:border-box;padding:14px;max-width:950px;margin:auto}
+.pt-w{max-width:100%;-webkit-overflow-scrolling:touch}
 details{margin-bottom:6px}summary{font-weight:700;cursor:pointer;padding:8px;border-radius:8px;background:var(--sel)}
 .sec{display:block;width:100%;text-align:start;background:none;border:0;color:var(--tx);padding:7px 14px;border-radius:6px;font-size:.9rem}
 .sec:hover,.sec.on{background:var(--sel);color:var(--pr);font-weight:700}
