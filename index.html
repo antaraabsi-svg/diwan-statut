@@ -112,23 +112,34 @@ header #menu{background:var(--brand-green);color:#fff;border-color:var(--brand-g
 @media print{.hact{display:none}table{page-break-inside:auto}tr{page-break-inside:avoid}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none;border:1px solid #bbb}}
 
 /* ترويسة أنيقة */
-header{background:linear-gradient(135deg,#0e3b28,#17603f)!important;color:#fff;box-shadow:0 4px 16px rgba(6,35,22,.25)}
-header h1 b,header h1 small,header h1 span{color:#fff!important}
-header h1 small{opacity:.8}
-header h1 img{background:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 2px var(--brand-gold)}
-header input{border-radius:99px!important;background:#fff!important;color:#17251e!important;border:1px solid transparent!important;padding-inline:18px!important;min-height:42px}
-header input:focus{outline:3px solid var(--gold-400)}
+#acts .b{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none!important;text-align:center;font-size:.8rem;line-height:1.5;padding:9px 6px!important;border-radius:14px!important;background:#f5f8f6!important;color:#17251e!important;border:1px solid #dbe3de!important}
+#acts .ic,#bnav .ic{width:22px;height:22px}
+#acts .b .ic{color:#17603f}
+body.dark #acts .b{background:#143726!important;color:#fff!important;border-color:#315946!important}
+body.dark #acts .b .ic{color:#e8c872}
+#bnav button span{display:flex;justify-content:center}
+header h1{max-width:460px!important}
+header .hact .b{text-decoration:none!important;gap:.45rem;line-height:1.4}
+header .hact .b span{display:inline-block}
+header{background:#fff!important;color:#17251e!important;box-shadow:0 2px 12px rgba(20,50,35,.08)}
+header h1 b{color:#0e3b28!important}
+header h1 small{color:#566a60!important}
+header input{border-radius:99px!important;background:#f3f6f4!important;color:#17251e!important;border:1px solid #d5ded9!important;padding-inline:18px!important;min-height:42px}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-header .hact .b,header #menu,body.dark header .hact .b{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:none}
-header .hact .b:hover,header #menu:hover,body.dark header .hact .b:hover{background:rgba(255,255,255,.2)}
-header .hact .b .ic{color:#e8c872}
-header .hact .b.p,body.dark header .hact .b.p{background:#e8c872;border-color:#e8c872;color:#0e3b28;font-weight:700}
-header .hact .b.p .ic{color:#0e3b28}
-header .hact .b.p:hover{background:#f3d98f}
+header .hact .b,header #menu{background:#fff!important;color:#17251e!important;border:1px solid #dbe3de!important;box-shadow:none}
+header .hact .b:hover,header #menu:hover{background:#eef5f1!important;border-color:#17603f!important}
+header .hact .b .ic,header #menu .ic{color:#17603f}
+header .hact .b.p{background:#e7f1ec!important;border-color:#a9c9b9!important;font-weight:700}
+body.dark header{background:#0f291c!important;color:#eef3f0!important}
+body.dark header h1 b{color:#fff!important}
+body.dark header h1 small{color:#b6c6bd!important}
+body.dark header input{background:#0a1b13!important;color:#eef3f0!important;border-color:#315946!important}
+body.dark header .hact .b,body.dark header #menu{background:#143726!important;color:#fff!important;border-color:#315946!important}
+body.dark header .hact .b .ic,body.dark header #menu .ic{color:#e8c872}
 @media(max-width:800px){
 header .hact{gap:6px;scrollbar-width:none;align-items:stretch}
 header .hact::-webkit-scrollbar{display:none}
-header .hact .b{flex:0 0 76px;flex-direction:column;justify-content:center;white-space:normal;text-align:center;font-size:.68rem;line-height:1.35;gap:4px;padding:7px 4px;min-height:62px;border-radius:14px}
+header .hact .b{flex:0 0 76px;flex-direction:column;justify-content:center;white-space:normal;text-align:center;font-size:.7rem;line-height:1.35;gap:4px;padding:7px 4px;min-height:62px;border-radius:14px}
 header .hact .ic{width:22px;height:22px}
 }
 </style></head><body>
@@ -1164,7 +1175,7 @@ body.dark .mb{border-color:#2a3b40}
 </style>
 
 <div id="prog"></div>
-<nav class="bnav" id="bnav" aria-label="التنقل السريع"><button data-a="home"><span>🏠</span>الرئيسية</button><button data-a="idx"><span>📑</span>الفهرس</button><button data-a="find"><span>🔍</span>بحث</button><button data-a="tools"><span>🧰</span>الأدوات</button><button data-a="more"><span>📖</span>الدليل</button></nav>
+<nav class="bnav" id="bnav" aria-label="التنقل السريع"><button data-a="home"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg></span>الرئيسية</button><button data-a="idx"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></span>الفهرس</button><button data-a="find"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></span>بحث</button><button data-a="tools"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-3-3z"/></svg></span>الأدوات</button><button data-a="more"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zm0 0v14"/></svg></span>الدليل</button></nav>
 <script>
 (function(){
 const $q=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
