@@ -112,6 +112,24 @@ header #menu{background:var(--brand-green);color:#fff;border-color:var(--brand-g
 @media print{.hact{display:none}table{page-break-inside:auto}tr{page-break-inside:avoid}th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{box-shadow:none;border:1px solid #bbb}}
 
 /* ترويسة أنيقة */
+body.modal-open .fnav{display:none}
+#mine .mb{max-width:720px!important;padding-top:0!important}
+#mine .mbar{margin:0 -14px 12px;padding:12px 14px;justify-content:space-between;align-items:center;font-size:1.1rem;color:#0e3b28;border-bottom:3px solid var(--brand-gold)}
+#mine .mbar .btn{font-size:.85rem;border-radius:99px}
+#mineSel{min-height:48px;font-weight:700;border:2px solid #17603f!important;border-radius:14px!important}
+#mineOut .card{border-radius:16px;font-size:.95rem;line-height:1.9}
+#mineOut h4{background:#e7f1ec;color:#0e3b28;padding:6px 12px;border-radius:10px;margin:16px 0 8px!important}
+#mineOut a{color:#17603f;font-weight:700}
+#mineOut ul{padding-inline-start:18px}
+body.dark #mine .mbar,body.dark #mineOut h4{color:#eef3f0}
+body.dark #mineOut h4{background:#1c4a34}
+body.dark #mineOut a{color:#8fd4ae}
+@media(max-width:800px){#mine.modal{align-items:stretch}#mine .mb{width:100%;height:100%;max-height:100%!important;border-radius:0!important}#mine .mbar{margin:0 -10px 10px;padding-top:calc(12px + env(safe-area-inset-top))}}
+body.dark summary,body.dark summary .ti{background-color:#143726!important;color:#eef3f0!important}
+body.dark summary .ti{background-color:transparent!important}
+body.dark main h2,body.dark main h2[style],body.dark .stats b,body.dark .card h3,body.dark span b{color:#8fd4ae!important}
+body.dark a.xr{color:#8fd4ae!important}
+body.dark .cact{color:#eef3f0!important}
 #acts .b{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none!important;text-align:center;font-size:.8rem;line-height:1.5;padding:9px 6px!important;border-radius:14px!important;background:#f5f8f6!important;color:#17251e!important;border:1px solid #dbe3de!important}
 #acts .ic,#bnav .ic{width:22px;height:22px}
 #acts .b .ic{color:#17603f}
@@ -251,7 +269,7 @@ header .hact .ic{width:22px;height:22px}
 <label>اسم الملف</label><input id="svn" type="text" style="width:100%;padding:9px;border:1px solid var(--line-strong);border-radius:10px;font:inherit;background:var(--card);color:var(--tx)">
 <p id="svh" style="color:var(--mut);font-size:.85rem;margin:8px 0"></p>
 <div class="tools"><button class="btn" onclick="doSave()">💾 اختيار المكان والحفظ</button><button class="btn o" onclick="$('#sv').classList.remove('on')">إلغاء</button></div></div></div>
-<div class="fnav"><button class="tg" title="أزرار التنقل" onclick="this.parentNode.classList.toggle('open')">☰</button><button title="إلى أعلى الصفحة" onclick="scrollTo({top:0,behavior:'smooth'})">⬆️</button><button title="إلى أسفل الصفحة" onclick="scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">⬇️</button><button style="background:var(--brand-gold);color:#0f291c" title="الصفحة الرئيسية" onclick="goHome()">🏠</button><button title="رجوع" onclick="back()">↩️</button></div>
+<div class="fnav"><button class="tg" title="أزرار التنقل" onclick="this.parentNode.classList.toggle('open')">☰</button><button title="إلى أعلى الصفحة" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button><button title="إلى أسفل الصفحة" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})">⬇️</button><button style="background:var(--brand-gold);color:#0f291c" title="الصفحة الرئيسية" onclick="goHome()">🏠</button><button title="رجوع" onclick="back()">↩️</button></div>
 <div class="modal" id="prev"><div class="mb"><h3 style="margin:0 0 8px;color:var(--pr)">🖨️ معاينة قبل الطباعة</h3><div class="tools" style="margin:0 0 8px"><select id="psc" onchange="openDoc(this.value)"><option value="all">المرسوم كاملا</option><option value="sec">القسم الحالي</option><option value="fav">المفضلة</option><option value="sel">المواد المختارة</option><option value="notes">تقرير الملاحظات</option></select>
 <button class="btn" onclick="fr.contentWindow.print()">🖨️ طباعة</button>
 <button class="btn a" onclick="openSave(lastSc,'pdf')">📄 حفظ PDF</button>
@@ -1101,7 +1119,7 @@ if(ios&&!std)ib.style.display='';
 ib.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;ib.style.display='none'}else alert('على آيفون/آيباد: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».')};
 const v=new URLSearchParams(location.search).get('v');if(v=='tools'||v=='ranks'||v=='idx'){view='tools';tab=v=='tools'?'calc':v}
 })();
-(function(){document.querySelectorAll('.modal').forEach(m=>{const mb=m.querySelector('.mb');if(mb&&!['prev','pgm'].includes(m.id)){const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button class="btn o" aria-label="إغلاق">✖ إغلاق</button>'+(['oldm','extm'].includes(m.id)?'<button class="btn a" title="معاينة / طباعة / حفظ" onclick="winMenu(event,\''+m.id+'\')">🖨️ طباعة / حفظ</button>':'');bar.firstChild.onclick=()=>m.classList.remove('on');mb.insertBefore(bar,mb.firstChild)}m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')})});
+(function(){document.querySelectorAll('.modal').forEach(m=>{const mb=m.querySelector('.mb');if(mb&&!['prev','pgm'].includes(m.id)&&!mb.querySelector(':scope > .mbar')){const bar=document.createElement('div');bar.className='mbar';bar.innerHTML='<button class="btn o" aria-label="إغلاق">✖ إغلاق</button>'+(['oldm','extm'].includes(m.id)?'<button class="btn a" title="معاينة / طباعة / حفظ" onclick="winMenu(event,\''+m.id+'\')">🖨️ طباعة / حفظ</button>':'');bar.firstChild.onclick=()=>m.classList.remove('on');mb.insertBefore(bar,mb.firstChild)}m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')})});
 addEventListener('keydown',e=>{if(e.key=='Escape'){const o=[...document.querySelectorAll('.modal.on')].pop();o&&o.classList.remove('on')}})})();
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
 addEventListener('offline',()=>toast('أنت الآن دون اتصال — البرنامج يعمل بشكل طبيعي'));addEventListener('online',()=>toast('عاد الاتصال'));
