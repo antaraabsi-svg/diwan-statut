@@ -1365,4 +1365,18 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 setTimeout(show,6000);
 })();
 </script>
+<script>
+/* المرسوم كاملا: نص أو صور */
+(function(){
+const o=window.openDoc,fr=document.getElementById('fr'),sel=document.getElementById('psc');
+const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;justify-content:center;margin:0 0 8px';
+bar.innerHTML='<button class="btn" data-m="t">📄 المرسوم نصا</button><button class="btn" data-m="i">🖼️ صور الجريدة الرسمية</button>';
+sel.closest('.tools').after(bar);
+const imgs=()=>'<!doctype html><html dir="rtl"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#777}img{display:block;width:100%;max-width:900px;margin:0 auto 10px;background:#fff;cursor:zoom-in}img.z{width:220%;max-width:none;cursor:zoom-out}@media print{body{background:#fff}img,img.z{width:100%;margin:0;page-break-after:always}}</style>'+Array.from({length:17},(_,i)=>'<img loading="eager" alt="صفحة '+(i+1)+'" src="data/10-07/p'+String(i+1).padStart(2,'0')+'.jpg" onclick="this.classList.toggle(\'z\')">').join('')+'</html>';
+let text='';
+const mark=m=>bar.querySelectorAll('button').forEach(b=>b.className='btn'+(b.dataset.m===m?' a':' o'));
+window.openDoc=function(sc){o.apply(this,arguments);text=fr.srcdoc;bar.style.display=sc==='all'?'flex':'none';mark('t')};
+bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;fr.srcdoc=b.dataset.m==='i'?imgs():text;mark(b.dataset.m)};
+})();
+</script>
 </body></html>
